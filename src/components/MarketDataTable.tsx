@@ -42,25 +42,28 @@ const MarketDataTable = () => {
   );
 
   return (
-    <Card className="p-6">
+    <Card className="p-8 backdrop-blur-lg bg-white/60 dark:bg-background/60 shadow-xl rounded-xl transition-transform duration-300 hover:scale-102 hover:shadow-2xl group">
       <div className="space-y-4">
         <div className="flex items-center justify-between">
-          <h2 className="text-2xl font-bold">Listed Securities</h2>
+          <h2 className="text-2xl font-bold tracking-tight animate-gradient bg-gradient-to-r from-primary via-accent to-primary/60 bg-clip-text text-transparent">
+            Listed Securities
+            <span className="ml-2 text-xs text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity duration-300">AI Table</span>
+          </h2>
           <div className="relative w-72">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
             <Input
               placeholder="Search by ticker or company..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="pl-10"
+              className="pl-10 rounded-full shadow"
             />
           </div>
         </div>
 
-        <div className="rounded-lg border">
+        <div className="rounded-xl border overflow-hidden shadow-lg">
           <Table>
             <TableHeader>
-              <TableRow>
+              <TableRow className="bg-gradient-to-r from-primary/10 to-accent/10">
                 <TableHead>Ticker</TableHead>
                 <TableHead>Company Name</TableHead>
                 <TableHead className="text-right">Price (MWK)</TableHead>
@@ -70,21 +73,19 @@ const MarketDataTable = () => {
             </TableHeader>
             <TableBody>
               {filteredSecurities.map((security) => (
-                <TableRow key={security.ticker} className="hover:bg-muted/50">
+                <TableRow key={security.ticker} className="hover:bg-primary/5 transition-all duration-200">
                   <TableCell className="font-bold text-primary">{security.ticker}</TableCell>
                   <TableCell>{security.name}</TableCell>
                   <TableCell className="text-right font-mono">{security.price.toFixed(2)}</TableCell>
                   <TableCell className="text-right font-mono">{security.volume.toLocaleString()}</TableCell>
                   <TableCell className="text-right">
-                    <div className={`flex items-center justify-end gap-1 ${
-                      security.change >= 0 ? 'text-success' : 'text-destructive'
-                    }`}>
+                    <div className={`flex items-center justify-end gap-1 ${security.change >= 0 ? 'text-success' : 'text-destructive'} font-semibold transition-colors duration-300`}>
                       {security.change >= 0 ? (
-                        <TrendingUp className="h-4 w-4" />
+                        <TrendingUp className="h-4 w-4 animate-bounce" />
                       ) : (
-                        <TrendingDown className="h-4 w-4" />
+                        <TrendingDown className="h-4 w-4 animate-bounce" />
                       )}
-                      <span className="font-mono font-semibold">
+                      <span className="font-mono">
                         {security.change >= 0 ? '+' : ''}{security.change.toFixed(1)}%
                       </span>
                     </div>

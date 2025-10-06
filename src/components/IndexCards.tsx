@@ -10,27 +10,27 @@ interface IndexCardProps {
 
 const IndexCard = ({ title, value, change, icon }: IndexCardProps) => {
   const isPositive = change >= 0;
-  
   return (
-    <Card className="relative overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent" />
+    <Card className="relative overflow-hidden backdrop-blur-lg bg-white/60 dark:bg-background/60 shadow-xl rounded-xl transition-transform duration-300 hover:scale-105 hover:shadow-2xl group">
+      <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-transparent pointer-events-none animate-pulse" />
       <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-        <CardTitle className="text-sm font-medium">{title}</CardTitle>
-        <div className="p-2 bg-primary/20 rounded-lg">
+        <CardTitle className="text-sm font-medium flex items-center gap-2">
+          {title}
+          <span className="ml-1 text-xs text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity duration-300">AI Insight</span>
+        </CardTitle>
+        <div className="p-2 bg-primary/20 rounded-lg shadow">
           {icon}
         </div>
       </CardHeader>
       <CardContent>
-        <div className="text-2xl font-bold">{value}</div>
-        <div className={`flex items-center gap-1 text-sm mt-1 ${
-          isPositive ? 'text-success' : 'text-destructive'
-        }`}>
+        <div className="text-2xl font-bold tracking-tight drop-shadow-lg">{value}</div>
+        <div className={`flex items-center gap-1 text-sm mt-1 ${isPositive ? 'text-success' : 'text-destructive'} font-semibold transition-colors duration-300`}>
           {isPositive ? (
-            <TrendingUp className="h-4 w-4" />
+            <TrendingUp className="h-4 w-4 animate-bounce" />
           ) : (
-            <TrendingDown className="h-4 w-4" />
+            <TrendingDown className="h-4 w-4 animate-bounce" />
           )}
-          <span className="font-semibold">
+          <span>
             {isPositive ? '+' : ''}{change.toFixed(2)}%
           </span>
         </div>

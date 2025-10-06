@@ -74,14 +74,52 @@ All colors MUST be HSL.
     --input: 217 33% 20%;
     --ring: 174 72% 56%;
   }
+
+  .warm {
+    --background: 32 94% 90%; /* soft cream */
+    --foreground: 24 100% 20%; /* deep brown */
+    --card: 24 100% 85%; /* light tan */
+    --card-foreground: 24 100% 20%;
+    --popover: 32 94% 95%;
+    --popover-foreground: 24 100% 20%;
+    --primary: 24 100% 50%; /* warm orange */
+    --primary-foreground: 32 94% 90%;
+    --secondary: 24 100% 70%;
+    --secondary-foreground: 24 100% 20%;
+    --muted: 32 94% 80%;
+    --muted-foreground: 24 30% 40%;
+    --accent: 24 100% 60%;
+    --accent-foreground: 32 94% 90%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 24 30% 60%;
+    --input: 32 94% 80%;
+    --ring: 24 100% 50%;
+  }
+
+  .wallstreet {
+  --background: 215 80% 15%; /* deep blue */
+  --foreground: 0 0% 100%; /* pure white */
+  --card: 215 70% 25%; /* slightly lighter blue */
+  --card-foreground: 0 0% 100%;
+  --popover: 215 80% 18%;
+  --popover-foreground: 0 0% 100%;
+  --primary: 345 100% 60%; /* bright red */
+  --primary-foreground: 0 0% 100%;
+  --secondary: 160 100% 38%; /* vivid green */
+  --secondary-foreground: 0 0% 100%;
+  --muted: 215 60% 20%; /* soft blue */
+  --muted-foreground: 0 0% 90%; /* light gray */
+  --accent: 50 100% 50%; /* gold */
+  --accent-foreground: 0 0% 100%;
+  --destructive: 0 72% 51%;
+  --destructive-foreground: 0 0% 98%;
+  --border: 215 70% 25%; /* blue-gray */
+  --input: 215 60% 20%; /* soft blue */
+  --ring: 345 100% 60%; /* bright red */
+  }
 }
 
 @layer base {
-  * {
-    @apply border-border;
-  }
-
-  body {
-    @apply bg-background text-foreground;
-  }
+  /* Removed invalid @apply rules. Use Tailwind classes in components instead. */
 }

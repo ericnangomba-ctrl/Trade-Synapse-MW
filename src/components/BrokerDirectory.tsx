@@ -59,7 +59,7 @@ const BrokerDirectory = () => {
 
   if (isLoading) {
     return (
-      <Card>
+      <Card className="backdrop-blur-lg bg-white/60 dark:bg-background/60 shadow-xl rounded-xl animate-pulse">
         <CardContent className="p-6">
           <div className="text-center text-muted-foreground">Loading brokers...</div>
         </CardContent>
@@ -68,22 +68,28 @@ const BrokerDirectory = () => {
   }
 
   return (
-    <Card>
+    <Card className="backdrop-blur-lg bg-white/60 dark:bg-background/60 shadow-xl rounded-xl">
       <CardHeader>
-        <CardTitle>Licensed Brokers</CardTitle>
+        <CardTitle className="text-xl font-bold tracking-tight animate-gradient bg-gradient-to-r from-primary via-accent to-primary/60 bg-clip-text text-transparent">
+          Licensed Brokers
+          <span className="ml-2 text-xs text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity duration-300">AI Directory</span>
+        </CardTitle>
         <CardDescription>
-          Connect with MSE licensed brokerage firms
+          <span className="font-medium">Connect with MSE licensed brokerage firms</span>
         </CardDescription>
       </CardHeader>
       <CardContent>
-        <div className="grid gap-4">
+        <div className="grid gap-6">
           {brokers.map((broker) => (
-            <Card key={broker.id} className="bg-card/50">
-              <CardContent className="p-4">
+            <Card key={broker.id} className="bg-card/50 backdrop-blur-lg shadow-lg rounded-lg transition-transform duration-300 hover:scale-102 hover:shadow-2xl group">
+              <CardContent className="p-6">
                 <div className="space-y-3">
                   <div className="flex items-start justify-between">
                     <div className="space-y-1">
-                      <h3 className="font-bold text-lg">{broker.name}</h3>
+                      <h3 className="font-bold text-lg flex items-center gap-2">
+                        {broker.name}
+                        <span className="ml-1 text-xs text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity duration-300">AI Verified</span>
+                      </h3>
                       {broker.experience_profile && (
                         <p className="text-sm text-muted-foreground">
                           {broker.experience_profile}
@@ -91,8 +97,8 @@ const BrokerDirectory = () => {
                       )}
                     </div>
                     {broker.average_rating > 0 && (
-                      <div className="flex items-center gap-1 bg-primary/20 px-2 py-1 rounded-lg">
-                        <Star className="h-4 w-4 text-primary fill-primary" />
+                      <div className="flex items-center gap-1 bg-primary/20 px-2 py-1 rounded-lg animate-pulse">
+                        <Star className="h-4 w-4 text-primary fill-primary animate-bounce" />
                         <span className="text-sm font-semibold">
                           {broker.average_rating.toFixed(1)}
                         </span>
@@ -103,23 +109,23 @@ const BrokerDirectory = () => {
                     )}
                   </div>
 
-                  <div className="flex flex-wrap gap-2 text-sm">
+                  <div className="flex flex-wrap gap-4 text-sm">
                     {broker.contact_phone && (
                       <div className="flex items-center gap-1 text-muted-foreground">
-                        <Phone className="h-4 w-4" />
+                        <Phone className="h-4 w-4 animate-pulse" />
                         <span>{broker.contact_phone}</span>
                       </div>
                     )}
                     {broker.contact_email && (
                       <div className="flex items-center gap-1 text-muted-foreground">
-                        <Mail className="h-4 w-4" />
+                        <Mail className="h-4 w-4 animate-pulse" />
                         <span>{broker.contact_email}</span>
                       </div>
                     )}
                   </div>
 
-                  <Button className="w-full gap-2" size="sm">
-                    <ExternalLink className="h-4 w-4" />
+                  <Button className="w-full gap-2 rounded-full shadow" size="sm">
+                    <ExternalLink className="h-4 w-4 animate-bounce" />
                     Access Broker
                   </Button>
                 </div>

@@ -10,8 +10,18 @@ import AIMarketAnalyst from "@/components/AIMarketAnalyst";
 import BrokerDirectory from "@/components/BrokerDirectory";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import type { User } from "@supabase/supabase-js";
+import { useTheme } from "next-themes";
 
 const Dashboard = () => {
+  // Theme switcher logic
+  const { theme, setTheme } = useTheme();
+  const themeOptions = [
+    { value: 'system', label: 'System' },
+    { value: 'light', label: 'Light' },
+    { value: 'dark', label: 'Dark' },
+    { value: 'warm', label: 'Warm' },
+    { value: 'wallstreet', label: 'Wall Street' },
+  ];
   const navigate = useNavigate();
   const [user, setUser] = useState<User | null>(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -67,48 +77,66 @@ const Dashboard = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      {/* Header */}
-      <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-        <div className="container flex h-16 items-center justify-between px-4">
-          <div className="flex items-center gap-2">
+      {/* Header - Glassmorphism, Animated Gradient Logo, Theme Switcher */}
+      <header className="sticky top-0 z-50 w-full border-b bg-background/80 backdrop-blur-xl shadow-lg supports-[backdrop-filter]:bg-background/60">
+        <div className="container flex h-20 items-center justify-between px-6">
+          <div className="flex items-center gap-4">
             <Sheet>
               <SheetTrigger asChild className="lg:hidden">
                 <Button variant="ghost" size="icon">
-                  <Menu className="h-5 w-5" />
+                  <Menu className="h-6 w-6" />
                 </Button>
               </SheetTrigger>
               <SheetContent side="left">
-                <nav className="flex flex-col gap-4 mt-8">
-                  <Button variant="ghost" className="justify-start">
+                <nav className="flex flex-col gap-6 mt-10">
+                  <Button variant="ghost" className="justify-start text-lg font-semibold">
                     Dashboard
                   </Button>
-                  <Button variant="ghost" className="justify-start">
+                  <Button variant="ghost" className="justify-start text-lg font-semibold">
                     Market Data
                   </Button>
-                  <Button variant="ghost" className="justify-start">
+                  <Button variant="ghost" className="justify-start text-lg font-semibold">
                     Brokers
                   </Button>
-                  <Button variant="ghost" className="justify-start" onClick={handleSignOut}>
+                  <Button variant="ghost" className="justify-start text-lg font-semibold" onClick={handleSignOut}>
                     Sign Out
                   </Button>
                 </nav>
               </SheetContent>
             </Sheet>
-            <h1 className="text-xl font-bold bg-gradient-to-r from-primary to-primary/60 bg-clip-text text-transparent">
+            <span className="animate-gradient bg-gradient-to-r from-primary via-accent to-primary/60 bg-clip-text text-3xl font-extrabold text-transparent drop-shadow-lg tracking-tight">
               Trade Synapse MW
-            </h1>
+            </span>
+            {/* Theme Switcher Placeholder */}
+            <div className="ml-4">
+              <div className="relative">
+                <select
+                  value={theme}
+                  onChange={e => setTheme(e.target.value)}
+                  className="rounded-full px-4 py-1 text-xs font-medium shadow bg-background border border-border focus:outline-none focus:ring-2 focus:ring-primary pr-8"
+                  aria-label="Select theme"
+                >
+                  {themeOptions.map(opt => (
+                    <option key={opt.value} value={opt.value}>{opt.label}</option>
+                  ))}
+                </select>
+                <span className="absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none animate-spin text-primary">
+                  <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" strokeDasharray="60" strokeDashoffset="40"/></svg>
+                </span>
+              </div>
+            </div>
           </div>
-          <div className="flex items-center gap-4">
-            <span className="text-sm text-muted-foreground hidden md:inline">
+          <div className="flex items-center gap-6">
+            <span className="text-base text-muted-foreground hidden md:inline font-medium">
               {user?.email}
             </span>
             <Button
               variant="outline"
               size="sm"
               onClick={handleSignOut}
-              className="gap-2 hidden md:flex"
+              className="gap-2 hidden md:flex rounded-full shadow"
             >
-              <LogOut className="h-4 w-4" />
+              <LogOut className="h-5 w-5" />
               Sign Out
             </Button>
           </div>
