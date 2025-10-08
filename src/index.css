@@ -17,16 +17,16 @@ All colors MUST be HSL.
     --popover: 222 47% 10%;
     --popover-foreground: 210 40% 98%;
 
-    --primary: 197 92% 61%;
+    --primary: 199 89% 48%; /* Light Blue */
     --primary-foreground: 222 47% 8%;
 
-    --secondary: 16 100% 50%;
+    --secondary: 14 100% 57%; /* Red-Orange */
     --secondary-foreground: 210 40% 98%;
 
     --muted: 217 33% 15%;
     --muted-foreground: 215 20% 65%;
 
-    --accent: 25 95% 53%;
+    --accent: 33 100% 50%; /* Orange */
     --accent-foreground: 222 47% 8%;
 
     --destructive: 0 84% 60%;
@@ -37,21 +37,21 @@ All colors MUST be HSL.
 
     --border: 217 33% 18%;
     --input: 217 33% 14%;
-    --ring: 197 92% 61%;
+    --ring: 199 89% 48%;
 
     --radius: 0.875rem;
 
-    --chart-1: 197 92% 61%;
-    --chart-2: 16 100% 50%;
-    --chart-3: 25 95% 53%;
-    --chart-4: 197 71% 73%;
-    --chart-5: 16 90% 65%;
+    --chart-1: 199 89% 48%;
+    --chart-2: 14 100% 57%;
+    --chart-3: 33 100% 50%;
+    --chart-4: 199 71% 73%;
+    --chart-5: 14 90% 65%;
 
-    --gradient-primary: linear-gradient(135deg, hsl(197 92% 61%), hsl(16 100% 50%));
-    --gradient-secondary: linear-gradient(135deg, hsl(25 95% 53%), hsl(197 92% 61%));
+    --gradient-primary: linear-gradient(135deg, hsl(199 89% 48%), hsl(14 100% 57%));
+    --gradient-secondary: linear-gradient(135deg, hsl(33 100% 50%), hsl(199 89% 48%));
     --gradient-card: linear-gradient(135deg, hsl(222 47% 11%), hsl(222 47% 14%));
-    --shadow-glow: 0 0 40px hsla(197 92% 61% / 0.3);
-    --shadow-glow-accent: 0 0 30px hsla(16 100% 50% / 0.25);
+    --shadow-glow: 0 0 40px hsla(199 89% 48% / 0.3);
+    --shadow-glow-accent: 0 0 30px hsla(14 100% 57% / 0.25);
     --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     --transition-bounce: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
   }
@@ -63,19 +63,19 @@ All colors MUST be HSL.
     --card-foreground: 210 40% 98%;
     --popover: 222 47% 10%;
     --popover-foreground: 210 40% 98%;
-    --primary: 197 92% 61%;
+    --primary: 199 89% 48%;
     --primary-foreground: 222 47% 8%;
-    --secondary: 16 100% 50%;
+    --secondary: 14 100% 57%;
     --secondary-foreground: 210 40% 98%;
     --muted: 217 33% 15%;
     --muted-foreground: 215 20% 65%;
-    --accent: 25 95% 53%;
+    --accent: 33 100% 50%;
     --accent-foreground: 222 47% 8%;
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 98%;
     --border: 217 33% 18%;
     --input: 217 33% 14%;
-    --ring: 197 92% 61%;
+    --ring: 199 89% 48%;
   }
 
   .warm {

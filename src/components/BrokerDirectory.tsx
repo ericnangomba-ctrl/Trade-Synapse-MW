@@ -125,7 +125,17 @@ const BrokerDirectory = () => {
                     )}
                   </div>
 
-                  <Button className="w-full gap-2 rounded-xl h-11 bg-gradient-to-r from-secondary to-accent hover:from-secondary/90 hover:to-accent/90 text-foreground font-semibold shadow-lg hover:shadow-xl transition-all" size="sm">
+                  <Button 
+                    className="w-full gap-2 rounded-xl h-11 bg-gradient-to-r from-secondary to-accent hover:from-secondary/90 hover:to-accent/90 text-foreground font-semibold shadow-lg hover:shadow-xl transition-all" 
+                    size="sm"
+                    onClick={() => {
+                      if (broker.website_url) {
+                        window.open(broker.website_url, '_blank');
+                      } else {
+                        toast.error('Broker website not available');
+                      }
+                    }}
+                  >
                     <ExternalLink className="h-5 w-5" />
                     Access Broker Platform
                   </Button>

@@ -11,20 +11,19 @@ import BrokerDirectory from "@/components/BrokerDirectory";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import type { User } from "@supabase/supabase-js";
 import { useTheme } from "next-themes";
+import { useEffect as useThemeEffect } from "react";
 
 const Dashboard = () => {
-  // Theme switcher logic
-  const { theme, setTheme } = useTheme();
-  const themeOptions = [
-    { value: 'system', label: 'System' },
-    { value: 'light', label: 'Light' },
-    { value: 'dark', label: 'Dark' },
-    { value: 'warm', label: 'Warm' },
-    { value: 'wallstreet', label: 'Wall Street' },
-  ];
   const navigate = useNavigate();
   const [user, setUser] = useState<User | null>(null);
   const [isLoading, setIsLoading] = useState(true);
+  const { setTheme } = useTheme();
+  const [mounted, setMounted] = useState(false);
+
+  useThemeEffect(() => {
+    setMounted(true);
+    setTheme('dark');
+  }, [setTheme]);
 
   useEffect(() => {
     const checkAuth = async () => {
@@ -107,20 +106,6 @@ const Dashboard = () => {
             <span className="bg-gradient-to-r from-primary via-accent to-secondary bg-clip-text text-3xl font-extrabold text-transparent tracking-tight">
               Trade Synapse MW
             </span>
-            <div className="ml-4 hidden lg:block">
-              <div className="relative">
-                <select
-                  value={theme}
-                  onChange={e => setTheme(e.target.value)}
-                  className="rounded-xl px-4 py-2 text-sm font-semibold shadow-lg bg-card/90 border-2 border-primary/30 focus:outline-none focus:ring-2 focus:ring-primary/50 pr-10 text-foreground cursor-pointer hover:border-primary/50 transition-all"
-                  aria-label="Select theme"
-                >
-                  {themeOptions.map(opt => (
-                    <option key={opt.value} value={opt.value}>{opt.label}</option>
-                  ))}
-                </select>
-              </div>
-            </div>
           </div>
           <div className="flex items-center gap-6">
             <span className="text-base text-primary/80 hidden md:inline font-semibold">
