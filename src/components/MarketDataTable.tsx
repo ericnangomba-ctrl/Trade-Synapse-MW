@@ -42,50 +42,51 @@ const MarketDataTable = () => {
   );
 
   return (
-    <Card className="p-8 backdrop-blur-lg bg-white/60 dark:bg-background/60 shadow-xl rounded-xl transition-transform duration-300 hover:scale-102 hover:shadow-2xl group">
-      <div className="space-y-4">
+    <Card className="p-6 backdrop-blur-xl bg-card/90 border-primary/20 shadow-2xl rounded-2xl transition-all duration-300 hover:shadow-[0_0_40px_rgba(56,189,248,0.3)] group relative overflow-hidden">
+      <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-accent/5 pointer-events-none" />
+      <div className="relative space-y-6">
         <div className="flex items-center justify-between">
-          <h2 className="text-2xl font-bold tracking-tight animate-gradient bg-gradient-to-r from-primary via-accent to-primary/60 bg-clip-text text-transparent">
+          <h2 className="text-3xl font-bold tracking-tight bg-gradient-to-r from-primary via-accent to-secondary bg-clip-text text-transparent">
             Listed Securities
-            <span className="ml-2 text-xs text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity duration-300">AI Table</span>
+            <span className="ml-3 text-xs font-normal text-primary/60 group-hover:text-primary transition-colors">AI-Powered</span>
           </h2>
-          <div className="relative w-72">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+          <div className="relative w-80">
+            <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-primary/50" />
             <Input
-              placeholder="Search by ticker or company..."
+              placeholder="Search ticker or company..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="pl-10 rounded-full shadow"
+              className="pl-12 h-12 rounded-full bg-input/50 border-primary/30 focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all"
             />
           </div>
         </div>
 
-        <div className="rounded-xl border overflow-hidden shadow-lg">
+        <div className="rounded-2xl border border-primary/20 overflow-hidden shadow-lg bg-card/50 backdrop-blur">
           <Table>
             <TableHeader>
-              <TableRow className="bg-gradient-to-r from-primary/10 to-accent/10">
-                <TableHead>Ticker</TableHead>
-                <TableHead>Company Name</TableHead>
-                <TableHead className="text-right">Price (MWK)</TableHead>
-                <TableHead className="text-right">Volume</TableHead>
-                <TableHead className="text-right">Change %</TableHead>
+              <TableRow className="bg-gradient-to-r from-primary/20 via-accent/20 to-secondary/20 border-b border-primary/20 hover:bg-gradient-to-r">
+                <TableHead className="text-foreground font-semibold">Ticker</TableHead>
+                <TableHead className="text-foreground font-semibold">Company Name</TableHead>
+                <TableHead className="text-right text-foreground font-semibold">Price (MWK)</TableHead>
+                <TableHead className="text-right text-foreground font-semibold">Volume</TableHead>
+                <TableHead className="text-right text-foreground font-semibold">Change %</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {filteredSecurities.map((security) => (
-                <TableRow key={security.ticker} className="hover:bg-primary/5 transition-all duration-200">
-                  <TableCell className="font-bold text-primary">{security.ticker}</TableCell>
-                  <TableCell>{security.name}</TableCell>
-                  <TableCell className="text-right font-mono">{security.price.toFixed(2)}</TableCell>
-                  <TableCell className="text-right font-mono">{security.volume.toLocaleString()}</TableCell>
+                <TableRow key={security.ticker} className="border-b border-primary/10 hover:bg-primary/10 transition-all duration-200 group/row">
+                  <TableCell className="font-bold text-primary group-hover/row:text-accent transition-colors">{security.ticker}</TableCell>
+                  <TableCell className="group-hover/row:text-foreground/90">{security.name}</TableCell>
+                  <TableCell className="text-right font-mono text-foreground/90">{security.price.toFixed(2)}</TableCell>
+                  <TableCell className="text-right font-mono text-muted-foreground">{security.volume.toLocaleString()}</TableCell>
                   <TableCell className="text-right">
-                    <div className={`flex items-center justify-end gap-1 ${security.change >= 0 ? 'text-success' : 'text-destructive'} font-semibold transition-colors duration-300`}>
+                    <div className={`flex items-center justify-end gap-2 ${security.change >= 0 ? 'text-success' : 'text-secondary'} font-bold transition-all duration-300 group-hover/row:scale-110`}>
                       {security.change >= 0 ? (
-                        <TrendingUp className="h-4 w-4 animate-bounce" />
+                        <TrendingUp className="h-5 w-5" />
                       ) : (
-                        <TrendingDown className="h-4 w-4 animate-bounce" />
+                        <TrendingDown className="h-5 w-5" />
                       )}
-                      <span className="font-mono">
+                      <span className="font-mono text-lg">
                         {security.change >= 0 ? '+' : ''}{security.change.toFixed(1)}%
                       </span>
                     </div>

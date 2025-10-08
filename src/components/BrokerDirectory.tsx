@@ -68,38 +68,39 @@ const BrokerDirectory = () => {
   }
 
   return (
-    <Card className="backdrop-blur-lg bg-white/60 dark:bg-background/60 shadow-xl rounded-xl">
-      <CardHeader>
-        <CardTitle className="text-xl font-bold tracking-tight animate-gradient bg-gradient-to-r from-primary via-accent to-primary/60 bg-clip-text text-transparent">
+    <Card className="backdrop-blur-xl bg-card/90 border-primary/20 shadow-2xl rounded-2xl relative overflow-hidden">
+      <div className="absolute inset-0 bg-gradient-to-br from-secondary/5 via-transparent to-primary/5 pointer-events-none" />
+      <CardHeader className="relative">
+        <CardTitle className="text-2xl font-bold tracking-tight bg-gradient-to-r from-secondary via-accent to-primary bg-clip-text text-transparent">
           Licensed Brokers
-          <span className="ml-2 text-xs text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity duration-300">AI Directory</span>
+          <span className="ml-3 text-xs font-normal text-secondary/60">AI-Verified Directory</span>
         </CardTitle>
         <CardDescription>
-          <span className="font-medium">Connect with MSE licensed brokerage firms</span>
+          <span className="font-medium text-foreground/70">Connect with MSE licensed brokerage firms</span>
         </CardDescription>
       </CardHeader>
-      <CardContent>
-        <div className="grid gap-6">
+      <CardContent className="relative">
+        <div className="grid gap-4">
           {brokers.map((broker) => (
-            <Card key={broker.id} className="bg-card/50 backdrop-blur-lg shadow-lg rounded-lg transition-transform duration-300 hover:scale-102 hover:shadow-2xl group">
-              <CardContent className="p-6">
-                <div className="space-y-3">
+            <Card key={broker.id} className="bg-card/70 backdrop-blur-lg border border-primary/20 shadow-lg rounded-xl transition-all duration-300 hover:shadow-[0_0_30px_rgba(255,87,34,0.2)] hover:scale-[1.02] group/card">
+              <CardContent className="p-5">
+                <div className="space-y-4">
                   <div className="flex items-start justify-between">
-                    <div className="space-y-1">
-                      <h3 className="font-bold text-lg flex items-center gap-2">
+                    <div className="space-y-2">
+                      <h3 className="font-bold text-xl flex items-center gap-2 bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
                         {broker.name}
-                        <span className="ml-1 text-xs text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity duration-300">AI Verified</span>
+                        <span className="text-xs text-primary/50 opacity-0 group-hover/card:opacity-100 transition-opacity">✓ Verified</span>
                       </h3>
                       {broker.experience_profile && (
-                        <p className="text-sm text-muted-foreground">
+                        <p className="text-sm text-muted-foreground leading-relaxed">
                           {broker.experience_profile}
                         </p>
                       )}
                     </div>
                     {broker.average_rating > 0 && (
-                      <div className="flex items-center gap-1 bg-primary/20 px-2 py-1 rounded-lg animate-pulse">
-                        <Star className="h-4 w-4 text-primary fill-primary animate-bounce" />
-                        <span className="text-sm font-semibold">
+                      <div className="flex items-center gap-2 bg-gradient-to-r from-accent/20 to-secondary/20 px-3 py-2 rounded-xl border border-accent/30 group-hover/card:border-accent/60 transition-all">
+                        <Star className="h-5 w-5 text-accent fill-accent" />
+                        <span className="text-base font-bold text-foreground">
                           {broker.average_rating.toFixed(1)}
                         </span>
                         <span className="text-xs text-muted-foreground">
@@ -111,22 +112,22 @@ const BrokerDirectory = () => {
 
                   <div className="flex flex-wrap gap-4 text-sm">
                     {broker.contact_phone && (
-                      <div className="flex items-center gap-1 text-muted-foreground">
-                        <Phone className="h-4 w-4 animate-pulse" />
-                        <span>{broker.contact_phone}</span>
+                      <div className="flex items-center gap-2 text-primary/80 bg-primary/10 px-3 py-1.5 rounded-lg">
+                        <Phone className="h-4 w-4" />
+                        <span className="font-medium">{broker.contact_phone}</span>
                       </div>
                     )}
                     {broker.contact_email && (
-                      <div className="flex items-center gap-1 text-muted-foreground">
-                        <Mail className="h-4 w-4 animate-pulse" />
-                        <span>{broker.contact_email}</span>
+                      <div className="flex items-center gap-2 text-accent/80 bg-accent/10 px-3 py-1.5 rounded-lg">
+                        <Mail className="h-4 w-4" />
+                        <span className="font-medium">{broker.contact_email}</span>
                       </div>
                     )}
                   </div>
 
-                  <Button className="w-full gap-2 rounded-full shadow" size="sm">
-                    <ExternalLink className="h-4 w-4 animate-bounce" />
-                    Access Broker
+                  <Button className="w-full gap-2 rounded-xl h-11 bg-gradient-to-r from-secondary to-accent hover:from-secondary/90 hover:to-accent/90 text-foreground font-semibold shadow-lg hover:shadow-xl transition-all" size="sm">
+                    <ExternalLink className="h-5 w-5" />
+                    Access Broker Platform
                   </Button>
                 </div>
               </CardContent>

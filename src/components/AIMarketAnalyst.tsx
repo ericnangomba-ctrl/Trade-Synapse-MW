@@ -38,42 +38,44 @@ const AIMarketAnalyst = () => {
   };
 
   return (
-    <Card className="relative overflow-hidden backdrop-blur-lg bg-white/60 dark:bg-background/60 shadow-xl rounded-xl transition-transform duration-300 hover:scale-102 hover:shadow-2xl group">
-      <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-accent/10 pointer-events-none animate-pulse" />
-      <CardHeader>
+    <Card className="relative overflow-hidden backdrop-blur-xl bg-card/90 border-2 border-primary/20 shadow-2xl rounded-2xl transition-all duration-300 hover:shadow-[0_0_50px_rgba(56,189,248,0.4)] group">
+      <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-accent/5 to-secondary/5 pointer-events-none" />
+      <CardHeader className="relative">
         <div className="flex items-center justify-between">
-          <div className="space-y-1">
-            <CardTitle className="flex items-center gap-2 text-lg font-bold tracking-tight animate-gradient bg-gradient-to-r from-primary via-accent to-primary/60 bg-clip-text text-transparent">
-              <div className="p-2 bg-primary/20 rounded-lg shadow">
-                <Brain className="h-5 w-5 text-primary animate-bounce" />
+          <div className="space-y-2">
+            <CardTitle className="flex items-center gap-3 text-2xl font-extrabold tracking-tight">
+              <div className="p-3 bg-gradient-to-br from-primary/30 to-accent/20 rounded-xl shadow-lg border border-primary/30">
+                <Brain className="h-6 w-6 text-primary" />
               </div>
-              AI Market Analyst
-              <span className="ml-2 text-xs text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity duration-300">AI Insight</span>
+              <span className="bg-gradient-to-r from-primary via-accent to-secondary bg-clip-text text-transparent">
+                AI Market Analyst
+              </span>
+              <span className="text-xs font-normal text-accent/60 group-hover:text-accent transition-colors">Powered by AI</span>
             </CardTitle>
-            <CardDescription>
-              <span className="font-medium">AI-powered market sentiment and projections</span>
+            <CardDescription className="text-base">
+              <span className="font-semibold text-foreground/70">Real-time market intelligence and projections</span>
             </CardDescription>
           </div>
           <Button
             onClick={fetchAnalysis}
             disabled={isLoading}
-            size="sm"
-            className="gap-2 rounded-full shadow"
+            size="lg"
+            className="gap-2 rounded-xl bg-gradient-to-r from-primary to-accent hover:from-primary/90 hover:to-accent/90 shadow-lg hover:shadow-xl transition-all font-bold"
           >
-            <RefreshCw className={`h-4 w-4 ${isLoading ? 'animate-spin' : ''}`} />
+            <RefreshCw className={`h-5 w-5 ${isLoading ? 'animate-spin' : ''}`} />
             {isLoading ? 'Analyzing...' : 'Generate'}
           </Button>
         </div>
       </CardHeader>
-      <CardContent>
+      <CardContent className="relative">
         {analysis ? (
-          <div className="prose prose-sm dark:prose-invert max-w-none animate-fade-in">
-            <p className="text-foreground leading-relaxed">{analysis}</p>
+          <div className="p-6 rounded-2xl bg-gradient-to-br from-primary/15 via-accent/10 to-secondary/10 border-2 border-primary/30 shadow-xl animate-fade-in backdrop-blur-sm">
+            <p className="text-foreground/95 leading-relaxed text-base">{analysis}</p>
           </div>
         ) : (
-          <div className="flex items-center gap-3 text-muted-foreground p-4 bg-muted/30 rounded-lg animate-fade-in">
-            <AlertCircle className="h-5 w-5 flex-shrink-0 animate-pulse" />
-            <p className="text-sm">
+          <div className="flex items-center gap-4 text-muted-foreground p-6 bg-muted/30 rounded-2xl border border-primary/20 animate-fade-in">
+            <AlertCircle className="h-6 w-6 flex-shrink-0 text-primary" />
+            <p className="text-base font-medium">
               Click "Generate" to get AI-powered market insights and projections for the MASI index.
             </p>
           </div>

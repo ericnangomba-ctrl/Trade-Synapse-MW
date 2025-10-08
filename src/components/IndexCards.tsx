@@ -11,24 +11,24 @@ interface IndexCardProps {
 const IndexCard = ({ title, value, change, icon }: IndexCardProps) => {
   const isPositive = change >= 0;
   return (
-    <Card className="relative overflow-hidden backdrop-blur-lg bg-white/60 dark:bg-background/60 shadow-xl rounded-xl transition-transform duration-300 hover:scale-105 hover:shadow-2xl group">
-      <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-transparent pointer-events-none animate-pulse" />
-      <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-        <CardTitle className="text-sm font-medium flex items-center gap-2">
+    <Card className="relative overflow-hidden backdrop-blur-xl bg-card/90 border-2 border-primary/20 shadow-2xl rounded-2xl transition-all duration-300 hover:scale-[1.05] hover:shadow-[0_0_50px_rgba(56,189,248,0.4)] group">
+      <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-accent/5 to-secondary/5 pointer-events-none" />
+      <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-3 relative">
+        <CardTitle className="text-sm font-bold uppercase tracking-wider flex items-center gap-2 text-primary/80">
           {title}
-          <span className="ml-1 text-xs text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity duration-300">AI Insight</span>
+          <span className="ml-1 text-xs font-normal text-accent/60 opacity-0 group-hover:opacity-100 transition-opacity">AI</span>
         </CardTitle>
-        <div className="p-2 bg-primary/20 rounded-lg shadow">
+        <div className="p-3 bg-gradient-to-br from-primary/30 to-accent/20 rounded-xl shadow-lg border border-primary/30 group-hover:scale-110 transition-transform">
           {icon}
         </div>
       </CardHeader>
-      <CardContent>
-        <div className="text-2xl font-bold tracking-tight drop-shadow-lg">{value}</div>
-        <div className={`flex items-center gap-1 text-sm mt-1 ${isPositive ? 'text-success' : 'text-destructive'} font-semibold transition-colors duration-300`}>
+      <CardContent className="relative">
+        <div className="text-3xl font-extrabold tracking-tight bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">{value}</div>
+        <div className={`flex items-center gap-2 text-base mt-2 ${isPositive ? 'text-success' : 'text-secondary'} font-bold transition-all duration-300 group-hover:scale-110`}>
           {isPositive ? (
-            <TrendingUp className="h-4 w-4 animate-bounce" />
+            <TrendingUp className="h-5 w-5" />
           ) : (
-            <TrendingDown className="h-4 w-4 animate-bounce" />
+            <TrendingDown className="h-5 w-5" />
           )}
           <span>
             {isPositive ? '+' : ''}{change.toFixed(2)}%

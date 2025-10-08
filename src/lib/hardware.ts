@@ -1,4 +1,4 @@
-import { Camera } from '@capacitor/camera';
+import { Camera, CameraResultType } from '@capacitor/camera';
 import { Geolocation } from '@capacitor/geolocation';
 import { LocalNotifications } from '@capacitor/local-notifications';
 
@@ -6,7 +6,7 @@ export async function takePhoto() {
   return await Camera.getPhoto({
     quality: 90,
     allowEditing: false,
-    resultType: 'base64',
+    resultType: CameraResultType.Base64,
   });
 }
 
